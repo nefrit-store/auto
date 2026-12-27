@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>БроняАвто 59 — Защита кузова PPF в Перми</title>
+  <meta name="description" content="БроняАвто 59 (Пермь): антигравийная защита кузова полиуретаном 190 мкм, матовый Stealth и антихром." />
+  <meta property="og:title" content="БроняАвто 59 — Защита кузова PPF в Перми" />
+  <meta property="og:description" content="БроняАвто 59 (Пермь): антигравийная защита кузова полиуретаном 190 мкм, матовый Stealth и антихром." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://nefrit-shop.ru/auto/assets/hero-car.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../vendor/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --white: #ffffff;
+      --paper-soft: #f6f7f9;
+      --black: #050506;
+      --black-surface: #0e1014;
+      --ink-dark: #0b0c0e;
+      --ink-muted-light: #5c6068;
+      --ink-subtle-light: #878c96;
+      --line-light: rgba(11, 12, 14, 0.11);
+
+      --ink-white: #f7f8fa;
+      --ink-muted-dark: #9da2ad;
+      --ink-subtle-dark: #6c727f;
+      --line-dark: rgba(255, 255, 255, 0.12);
+      --line-dark-strong: rgba(255, 255, 255, 0.34);
+
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      max-width: 100%;
+      background: var(--white);
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--white);
+      color: var(--ink-dark);
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    section[id] { scroll-margin-top: 72px; }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+
+    /* === TACTILE MONOLITH PILLS === */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 220ms var(--ease-studio), box-shadow 220ms var(--ease-studio), background-color 200ms ease, border-color 200ms ease;
+      white-space: nowrap;
+    }
+    .pill:hover { transform: translateY(-1px); }
+    .pill-black {
+      background: linear-gradient(180deg, #24272e 0%, #0b0c0e 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(11, 12, 14, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .pill-black:hover {
+      background: linear-gradient(180deg, #2e323b 0%, #111317 100%);
+    }
+    .pill-light-outline {
+      background: #ffffff;
+      color: var(--ink-dark);
+      border-color: rgba(11, 12, 14, 0.22);
+    }
+    .pill-light-outline:hover {
+      background: #0b0c0e;
+      color: #ffffff;
+      border-color: #0b0c0e;
+    }
+    .pill-dark-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: #ffffff;
+      border-color: var(--line-dark-strong);
+    }
+    .pill-dark-outline:hover {
+      background: #ffffff;
+      color: var(--black);
+      border-color: #ffffff;
+    }
+    .pill-white {
+      background: #ffffff;
+      color: var(--black);
+    }
+    .pill-white:hover { background: #e8eaee; }
+    .pill-sm { height: 40px; padding: 0 20px; font-size: 13.5px; }
+
+    /* === HEADER === */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(11, 12, 14, 0.06);
+    }
+    .header-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+    .brand-city {
+      font-size: 11.5px;
+      color: var(--ink-subtle-light);
+      white-space: nowrap;
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted-light);
+    }
+    .main-nav a:hover { color: var(--ink-dark); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .header-phone {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    /* === BAND 1: PURE WHITE HERO (REAL 2D STUDIO PHOTOGRAPHY) === */
+    .hero-section {
+      position: relative;
+      background: var(--white);
+      min-height: calc(100svh - 70px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 0 34px;
+      overflow: hidden;
+    }
+    .hero-watermark {
+      position: absolute;
+      top: 18px;
+      left: 63%;
+      transform: translateX(-50%);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(108px, 12.5vw, 188px);
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+      color: #0b0c0e;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+      align-items: center;
+      gap: 20px;
+      padding-top: 34px;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted-light);
+      margin-bottom: 18px;
+    }
+    .hero-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ink-dark);
+      display: inline-block;
+    }
+    .hero-title {
+      margin: 0 0 20px;
+      font-size: clamp(38px, 4.1vw, 56px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: var(--ink-dark);
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: var(--ink-muted-light);
+      max-width: 400px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .hero-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-subtle-light);
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .hero-photo {
+      width: 100%;
+      max-width: 840px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hero-foot-bar {
+      position: relative;
+      z-index: 4;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(11, 12, 14, 0.06);
+    }
+    .hero-rating-note {
+      font-size: 12px;
+      color: var(--ink-muted-light);
+    }
+    .scroll-cue {
+      font-size: 12px;
+      color: var(--ink-muted-light);
+      white-space: nowrap;
+    }
+    .scroll-cue:hover { color: var(--ink-dark); }
+
+    /* === BAND 2: DEEP BLACK — MICROSCOPIC PPF LAYERS + REAL 2D MACRO PHOTO === */
+    .layers-band {
+      position: relative;
+      background: var(--black);
+      color: var(--ink-white);
+      padding: 104px 0;
+      overflow: hidden;
+    }
+    .layers-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 56px;
+      align-items: center;
+    }
+    .dark-kicker {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-subtle-dark);
+      margin-bottom: 16px;
+    }
+    .section-title-dark {
+      margin: 0 0 16px;
+      font-size: clamp(34px, 3.8vw, 52px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+    }
+    .section-lead-dark {
+      margin: 0 0 32px;
+      font-size: 15px;
+      color: var(--ink-muted-dark);
+      max-width: 470px;
+    }
+
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line-dark);
+      margin-bottom: 28px;
+    }
+    .layer-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line-dark);
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: start;
+    }
+    .l-idx { font-size: 12px; color: var(--ink-subtle-dark); padding-top: 3px; }
+    .l-body strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .l-body span {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink-muted-dark);
+    }
+    .l-micron {
+      font-size: 11.5px;
+      color: #e4e7ee;
+      padding: 3px 10px;
+      border: 1px solid var(--line-dark);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .macro-visual-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .macro-photo-box {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000000;
+    }
+    .macro-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .macro-caption {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-dark);
+      font-size: 12px;
+      color: var(--ink-muted-dark);
+    }
+    .macro-caption strong { color: #ffffff; font-weight: 500; }
+
+    /* === BAND 3: PURE WHITE — SERVICES & SPECS === */
+    .white-section {
+      background: var(--white);
+      color: var(--ink-dark);
+      padding: 104px 0;
+    }
+    .light-kicker {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-subtle-light);
+      margin-bottom: 14px;
+    }
+    .section-head-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 52px;
+    }
+    .section-title-light {
+      margin: 0;
+      font-size: clamp(34px, 4vw, 54px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.038em;
+      color: var(--ink-dark);
+    }
+    .section-lead-light {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink-muted-light);
+      max-width: 440px;
+      justify-self: end;
+    }
+
+    .srv-list { border-top: 1px solid var(--line-light); }
+    .srv-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 220px;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line-light);
+      align-items: start;
+    }
+    .srv-num { font-size: 13px; color: var(--ink-subtle-light); padding-top: 4px; }
+    .srv-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .srv-main h3 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
+    .srv-tag {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line-light);
+      color: var(--ink-muted-light);
+    }
+    .srv-main p { margin: 0; font-size: 14.5px; color: var(--ink-muted-light); max-width: 580px; }
+    .srv-side { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .srv-price { font-size: 22px; font-weight: 600; color: var(--ink-dark); }
+    .srv-dur { font-size: 12px; color: var(--ink-subtle-light); }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 52px;
+    }
+    .spec-card {
+      padding: 26px 24px;
+      border-radius: 16px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line-light);
+    }
+    .spec-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(36px, 3.6vw, 48px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-dark);
+      margin-bottom: 12px;
+    }
+    .spec-card strong { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+    .spec-card span { display: block; font-size: 13px; color: var(--ink-muted-light); line-height: 1.46; }
+
+    /* === BAND 4: DEEP BLACK — ORIENTATION CALCULATOR + BRANDS === */
+    .dark-section {
+      background: #090a0d;
+      color: var(--ink-white);
+      padding: 104px 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 32px;
+      align-items: start;
+      margin-top: 40px;
+    }
+    .calc-panel, .calc-result {
+      padding: 32px;
+      border-radius: 18px;
+      background: var(--black-surface);
+      border: 1px solid var(--line-dark);
+    }
+    .calc-group { margin-bottom: 24px; }
+    .calc-group:last-child { margin-bottom: 0; }
+    .calc-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-subtle-dark);
+      margin-bottom: 10px;
+    }
+    .choice-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .choice-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .choice-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #08090c;
+      border: 1px solid var(--line-dark);
+      color: var(--ink-white);
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .choice-btn:hover { border-color: var(--line-dark-strong); }
+    .choice-btn.is-selected { background: #ffffff; color: var(--black); border-color: #ffffff; }
+    .choice-btn strong { display: block; font-size: 14px; font-weight: 600; }
+    .choice-btn span { display: block; font-size: 12px; opacity: 0.68; margin-top: 2px; }
+
+    .calc-price {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(36px, 3.6vw, 48px);
+      font-weight: 700;
+      color: #ffffff;
+      margin: 10px 0 8px;
+      line-height: 1.05;
+    }
+    .calc-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted-dark);
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .calc-ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #d2d6de;
+    }
+    .calc-ul li { display: flex; gap: 10px; }
+
+    .brands-bar {
+      margin-top: 60px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brands-caption { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-subtle-dark); }
+    .brands-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 36px; }
+    .brand-mark {
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    /* === OPTIONAL REAL REVIEWS === */
+    .rev-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 40px; }
+    .rev-badge { padding: 10px 18px; border-radius: 999px; background: var(--paper-soft); border: 1px solid var(--line-light); font-size: 13px; font-weight: 500; }
+    .rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .rev-card {
+      padding: 28px;
+      border-radius: 16px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .rev-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .rev-top strong { display: block; font-size: 16px; font-weight: 600; }
+    .rev-sub { display: block; font-size: 12px; color: var(--ink-subtle-light); margin-top: 2px; }
+    .rev-rating { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #ffffff; border: 1px solid var(--line-light); }
+    .rev-quote { margin: 0; font-size: 14.5px; line-height: 1.58; color: #2c2f36; }
+
+    /* === CLOSING CONTACT & OWNER BLOCK ("Приезжайте." | "ЖДЁМ ВАС.") === */
+    .arrival-band {
+      background: var(--white);
+      color: var(--ink-dark);
+      padding: 96px 0 56px;
+      border-top: 1px solid var(--line-light);
+    }
+    .arrival-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: stretch;
+    }
+    .arrival-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 8px 0;
+    }
+    .arrival-title {
+      margin: 0 0 14px;
+      font-size: clamp(40px, 4.6vw, 64px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--ink-dark);
+    }
+    .arrival-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+      color: var(--ink-muted-light);
+    }
+    .arrival-meta strong { color: var(--ink-dark); font-weight: 600; }
+    .owner-card {
+      margin-top: 8px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line-light);
+      font-size: 13.5px;
+      color: var(--ink-muted-light);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .owner-card strong { color: var(--ink-dark); font-size: 14.5px; }
+
+    .arrival-monolith {
+      background: #090a0d;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 42px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .arrival-big-word {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(44px, 5vw, 72px);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    .arrival-monolith-sub {
+      font-size: 14.5px;
+      color: var(--ink-muted-dark);
+      margin-top: 10px;
+      max-width: 360px;
+    }
+    .arrival-phone-big {
+      font-size: 24px;
+      font-weight: 500;
+      color: #ffffff;
+      display: inline-block;
+    }
+    .arrival-phone-big:hover { opacity: 0.78; }
+
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--line-light);
+      padding: 24px 0 32px;
+      font-size: 12.5px;
+      color: var(--ink-subtle-light);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .main-nav, .header-phone, .hero-watermark { display: none; }
+      .hero-grid, .layers-grid, .section-head-split, .calc-grid, .arrival-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-grid { padding-top: 10px; gap: 18px; }
+      .hero-photo-wrap { justify-content: center; }
+      .section-lead-light { justify-self: start; }
+      .specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rev-grid { grid-template-columns: 1fr; }
+      .srv-row { grid-template-columns: 1fr; gap: 10px; }
+      .srv-side { text-align: left; align-items: flex-start; }
+    }
+    @media (max-width: 680px) {
+      .container { padding: 0 18px; }
+      .hero-section { min-height: auto; padding: 20px 0 32px; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .hero-ctas .pill { width: 100%; }
+      .hero-foot-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .layers-band, .white-section, .dark-section, .arrival-band { padding: 68px 0; }
+      .specs-grid, .choice-3, .choice-2 { grid-template-columns: 1fr; }
+      .calc-panel, .calc-result, .arrival-monolith { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CLEAN STUDIO HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <span class="brand-name">БроняАвто 59</span>
+        <span class="brand-city mono">Пермь</span>
+      </a>
+      <nav class="main-nav" aria-label="Разделы">
+        <a href="#layers">Слои защиты</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#calculator">Расчёт</a>
+        
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:+73422881562" class="header-phone mono">+7 (342) 288-15-62</a>
+        <a href="#contacts" class="pill pill-black pill-sm">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BAND 1: PURE WHITE HERO WITH REAL 2D PHOTOGRAPHY -->
+  <section class="hero-section" id="top">
+    <div class="hero-watermark" aria-hidden="true">PPF</div>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker mono"><span class="hero-dot"></span>Детейлинг и защита кузова · Пермь</div>
+          <h1 class="hero-title">Сохраним кузов.<br/>На годы вперёд.</h1>
+          <p class="hero-lead">Антигравийная защита кузова полиуретаном 190 мкм, матовый Stealth и антихром. Подворот кромок без реза по лаку и гарантия 5 лет.</p>
+          <div class="hero-ctas">
+            <a href="#services" class="pill pill-black">Услуги и цены</a>
+            <a href="#contacts" class="pill pill-light-outline">Контакты студии</a>
+          </div>
+          <div class="hero-meta-line">
+            <span>✓ Подворот кромок без реза по лаку</span>
+            <span>✓ Гарантия 5 лет</span>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <img src="../assets/hero-car.jpg" alt="БроняАвто 59 — защита кузова автомобиля" class="hero-photo" id="heroMainImg" />
+        </div>
+      </div>
+
+      <div class="hero-foot-bar">
+        <div class="hero-rating-note mono">2ГИС 4.8 · 41 отз. · Шоссе Космонавтов, 111д · Кузнецов Дмитрий Андреевич</div>
+        <a href="#layers" class="scroll-cue mono">Листайте дальше ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 2: DEEP BLACK — MICROSCOPIC 4-LAYER PPF STRUCTURE + REAL 2D MACRO PHOTO -->
+  <section class="layers-band" id="layers">
+    <div class="container">
+      <div class="layers-grid">
+        <div>
+          <div class="dark-kicker mono">Микроскопическая структура · 190 мкм</div>
+          <h2 class="section-title-dark">Защита в 4 слоя.<br/>На микроуровне.</h2>
+          <p class="section-lead-dark">Полиуретановая плёнка толщиной 190 мкм работает как прозрачный многослойный щит поверх заводского лака — принимает удары гравия и реагенты на себя.</p>
+
+          <div class="layer-list">
+            <div class="layer-row">
+              <span class="l-idx mono">01</span>
+              <div class="l-body">
+                <strong>Гидрофобный Top-Coat</strong>
+                <span>Отталкивает воду, грязь и зимнюю химию. Поверхностные риски от моек затягиваются при нагреве до +60 °C.</span>
+              </div>
+              <span class="l-micron mono">25 мкм</span>
+            </div>
+            <div class="layer-row">
+              <span class="l-idx mono">02</span>
+              <div class="l-body">
+                <strong>Алифатический полиуретан TPU</strong>
+                <span>Упругий основной слой: гасит удары гравия и пескоструя на трассе, остаётся оптически прозрачным и не желтеет.</span>
+              </div>
+              <span class="l-micron mono">145 мкм</span>
+            </div>
+            <div class="layer-row">
+              <span class="l-idx mono">03</span>
+              <div class="l-body">
+                <strong>Акриловый адгезив</strong>
+                <span>Оптический клеевой слой: плотная посадка без пузырей и безопасное снятие без следов на заводском лаке.</span>
+              </div>
+              <span class="l-micron mono">20 мкм</span>
+            </div>
+            <div class="layer-row">
+              <span class="l-idx mono">04</span>
+              <div class="l-body">
+                <strong>Заводское ЛКП и кузов</strong>
+                <span>Родной цвет, лак и металл кузова сохраняются в первоначальном состоянии на весь срок эксплуатации.</span>
+              </div>
+              <span class="l-micron mono">База</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="macro-visual-col">
+          <div class="macro-photo-box">
+            <img src="../assets/ppf-macro.jpg" alt="Макроструктура защитной полиуретановой плёнки PPF с гидрофобным эффектом" class="macro-photo" />
+          </div>
+          <div class="macro-caption mono">
+            <span>Толщина плёнки: <strong>190 мкм</strong></span>
+            <span>Гидрофобный угол &gt; 105°</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 3: PURE WHITE — SERVICES & PRICING -->
+  <section class="white-section" id="services">
+    <div class="container">
+      <div class="section-head-split">
+        <div>
+          <div class="light-kicker mono">Услуги и стоимость · Пермь</div>
+          <h2 class="section-title-light">Что делаем<br/>и сколько стоит.</h2>
+        </div>
+        <p class="section-lead-light">Работаем в чистом обеспыленном боксе. Точную смету и срок работ согласуем до приёмки автомобиля.</p>
+      </div>
+
+      <div class="srv-list">
+        
+        <article class="srv-row reveal-up">
+          <div class="srv-num mono">01</div>
+          <div class="srv-main">
+            <div class="srv-title-line">
+              <h3>Оклейка зоны риска полиуретаном (PPF)</h3>
+              <span class="srv-tag mono">Хит</span>
+            </div>
+            <p>Капот, передний бампер, крылья, фары, стойки лобового, зеркала и зоны под ручками. Плёнка 190 мкм с самовосстановлением.</p>
+          </div>
+          <div class="srv-side">
+            <div class="srv-price mono">от 48 000 ₽</div>
+            <div class="srv-dur mono">1–2 дня</div>
+          </div>
+        </article>
+        <article class="srv-row reveal-up">
+          <div class="srv-num mono">02</div>
+          <div class="srv-main">
+            <div class="srv-title-line">
+              <h3>Полная оклейка кузова полиуретановой плёнкой</h3>
+              <span class="srv-tag mono">Максимум</span>
+            </div>
+            <p>Максимальная защита ЛКП от сколов, пескоструя, реагентов и притёртостей с подворотом краёв. Глянец или матовый сатин.</p>
+          </div>
+          <div class="srv-side">
+            <div class="srv-price mono">от 145 000 ₽</div>
+            <div class="srv-dur mono">4–6 дней</div>
+          </div>
+        </article>
+        <article class="srv-row reveal-up">
+          <div class="srv-num mono">03</div>
+          <div class="srv-main">
+            <div class="srv-title-line">
+              <h3>Смена цвета виниловой плёнкой</h3>
+              <span class="srv-tag mono">Стиль</span>
+            </div>
+            <p>Глубокий мат, сатин, металлик, Nardo Grey или фирменные оттенки. Сохраняет родную краску и легко снимается.</p>
+          </div>
+          <div class="srv-side">
+            <div class="srv-price mono">от 95 000 ₽</div>
+            <div class="srv-dur mono">3–5 дней</div>
+          </div>
+        </article>
+        <article class="srv-row reveal-up">
+          <div class="srv-num mono">04</div>
+          <div class="srv-main">
+            <div class="srv-title-line">
+              <h3>Антихром и защита оптики</h3>
+              <span class="srv-tag mono">Детали</span>
+            </div>
+            <p>Оклейка молдингов, решётки радиатора и шильдиков в чёрный глянец/сатин. Бронирование фар и ПТФ.</p>
+          </div>
+          <div class="srv-side">
+            <div class="srv-price mono">от 14 000 ₽</div>
+            <div class="srv-dur mono">4–6 часов</div>
+          </div>
+        </article>
+        <article class="srv-row reveal-up">
+          <div class="srv-num mono">05</div>
+          <div class="srv-main">
+            <div class="srv-title-line">
+              <h3>Атермальная и классическая тонировка</h3>
+              <span class="srv-tag mono">Комфорт</span>
+            </div>
+            <p>Снижение нагрева салона летом до 60%, защита от УФ-лучей, соблюдение ГОСТ на передней полусфере.</p>
+          </div>
+          <div class="srv-side">
+            <div class="srv-price mono">от 8 500 ₽</div>
+            <div class="srv-dur mono">2–3 часа</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-card reveal-up">
+          <div class="spec-val">190 μm</div>
+          <strong>Толщина защиты</strong>
+          <span>Надёжный барьер от сколов, пескоструя и зимних реагентов.</span>
+        </div>
+        <div class="spec-card reveal-up">
+          <div class="spec-val">+60 °C</div>
+          <strong>Самовосстановление</strong>
+          <span>Мелкие следы от моек разглаживаются на солнце или от тёплой воды.</span>
+        </div>
+        <div class="spec-card reveal-up">
+          <div class="spec-val">5 лет</div>
+          <strong>Письменная гарантия</strong>
+          <span>На качество монтажа, подворот кромок и прозрачность плёнки.</span>
+        </div>
+        <div class="spec-card reveal-up">
+          <div class="spec-val">14 ДН</div>
+          <strong>Контрольный осмотр</strong>
+          <span>Бесплатная проверка всех стыков и кромок через две недели.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 4: DEEP BLACK — ORIENTATION CALCULATOR & FILM BRANDS (NO LEAD CAPTURE!) -->
+  <section class="dark-section" id="calculator">
+    <div class="container">
+      <div class="dark-kicker mono">Ориентировочный расчёт</div>
+      <h2 class="section-title-dark">Стоимость под ваш<br/>класс автомобиля.</h2>
+
+      <div class="calc-grid">
+        <div class="calc-panel">
+          <div class="calc-group">
+            <span class="calc-label mono">1. Класс автомобиля</span>
+            <div class="choice-3" data-calc-group="carClass">
+              <button type="button" class="choice-btn is-selected" data-value="sedan" data-mult="1"><strong>Седан / Купе</strong><span>C, D, E-класс</span></button>
+              <button type="button" class="choice-btn" data-value="crossover" data-mult="1.15"><strong>Кроссовер</strong><span>Средний класс</span></button>
+              <button type="button" class="choice-btn" data-value="suv" data-mult="1.32"><strong>Внедорожник</strong><span>Крупный кузов</span></button>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <span class="calc-label mono">2. Объём работ</span>
+            <div class="choice-2" data-calc-group="pkg">
+              <button type="button" class="choice-btn is-selected" data-value="risk"><strong>Зона риска PPF</strong><span>Капот, бампер, крылья, фары</span></button>
+              <button type="button" class="choice-btn" data-value="full"><strong>Весь кузов 360°</strong><span>Все окрашенные панели</span></button>
+              <button type="button" class="choice-btn" data-value="vinyl"><strong>Смена цвета / Stealth</strong><span>Матовый сатин или цвет</span></button>
+              <button type="button" class="choice-btn" data-value="chrome"><strong>Антихром + оптика</strong><span>Молдинги, решётка, фары</span></button>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <span class="calc-label mono">3. Тип материала</span>
+            <div class="choice-3" data-calc-group="film">
+              <button type="button" class="choice-btn is-selected" data-value="gloss" data-fmult="1"><strong>Глянец PPF</strong><span>Прозрачное зеркало</span></button>
+              <button type="button" class="choice-btn" data-value="stealth" data-fmult="1.12"><strong>Сатин Stealth</strong><span>Матовый полиуретан</span></button>
+              <button type="button" class="choice-btn" data-value="color" data-fmult="1.05"><strong>Литой винил</strong><span>Смена цвета кузова</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="dark-kicker mono" style="margin-bottom:4px;">Ориентир под ключ</div>
+          <div class="calc-price" id="calcPriceOutput">48 000 – 55 000 ₽</div>
+          <div class="calc-meta mono" id="calcMetaOutput">Срок: 1–2 дня · Гарантия 5 лет</div>
+          <ul class="calc-ul" id="calcIncludedList"></ul>
+        </div>
+      </div>
+
+      <div class="brands-bar">
+        <span class="brands-caption mono">Сертифицированные материалы</span>
+        <div class="brands-logos">
+          <span class="brand-mark">XPEL</span>
+          <span class="brand-mark">SUNTEK</span>
+          <span class="brand-mark">LLUMAR</span>
+          <span class="brand-mark">STEK</span>
+          <span class="brand-mark">HEXIS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- CLOSING CONTACT & OWNER BLOCK ("Приезжайте." | "ЖДЁМ ВАС.") — NO FORMS, NO ACCOUNT BINDINGS -->
+  <section class="arrival-band" id="contacts">
+    <div class="container">
+      <div class="arrival-grid">
+        <div class="arrival-left">
+          <div>
+            <div class="light-kicker mono">Контакты и реквизиты</div>
+            <h2 class="arrival-title">Приезжайте.</h2>
+          </div>
+
+          <div class="arrival-meta">
+            <div><strong>БроняАвто 59</strong> · Пермь</div>
+            <div>Адрес: Шоссе Космонавтов, 111д</div>
+            <div>График работы: Пн–Сб 09:30–20:00</div>
+            <div>Телефон: <a href="tel:+73422881562" class="mono" style="color:var(--ink-dark); font-weight:600;">+7 (342) 288-15-62</a></div>
+          </div>
+
+          <div class="owner-card">
+                  <div>Руководитель: <strong>Кузнецов Дмитрий Андреевич</strong></div>
+                  <div>ИП Кузнецов Дмитрий Андреевич · <span class="mono">ИНН 590612948120</span></div>
+                </div>
+        </div>
+
+        <div class="arrival-monolith">
+          <div>
+            <div class="arrival-big-word">ЖДЁМ ВАС.</div>
+            <div class="arrival-monolith-sub">Покажем образцы плёнок вживую, осмотрим кузов и назовём точную стоимость работ на месте.</div>
+          </div>
+          <div>
+            <a href="tel:+73422881562" class="arrival-phone-big mono">+7 (342) 288-15-62</a>
+            <div class="mono" style="font-size:12px; color:var(--ink-subtle-dark); margin-top:6px;">Пн–Сб 09:30–20:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 БроняАвто 59 · Кузнецов Дмитрий Андреевич (ИП Кузнецов Дмитрий Андреевич)</span>
+      <span class="mono">Пермь · Шоссе Космонавтов, 111д · +7 (342) 288-15-62</span>
+    </div>
+  </footer>
+
+  <script>
+    const cfg = {"warrantyYears":"5 лет","basePrices":{"risk":48000,"full":145000,"vinyl":95000,"chrome":14000}};
+    const gsapLib = window.gsap || null;
+    if (gsapLib && window.ScrollTrigger) {
+      gsapLib.registerPlugin(window.ScrollTrigger);
+      document.querySelectorAll('.reveal-up').forEach((el) => {
+        gsapLib.from(el, {
+          y: 20,
+          opacity: 0,
+          duration: 0.68,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        });
+      });
+    }
+
+    // Signal screenshot engine once hero 2D photo loads
+    const heroImg = document.getElementById('heroMainImg');
+    function markReady() { window.__SITE_3D_READY__ = true; }
+    if (heroImg && heroImg.complete) { markReady(); }
+    else if (heroImg) { heroImg.addEventListener('load', markReady); heroImg.addEventListener('error', markReady); }
+    setTimeout(markReady, 1500);
+
+    // Pure client-side price orientation calculator (zero lead submission / zero account binding)
+    const calcState = { carClass: 'sedan', mult: 1, pkg: 'risk', film: 'gloss', fmult: 1 };
+    const pkgDetails = {
+      risk: {
+        days: '1–2 дня',
+        items: [
+          'Капот, передний бампер и передние крылья целиком',
+          'Оптика, ПТФ, зеркала и стойки лобового стекла',
+          'Полоса на крышу и зоны под дверными ручками',
+          'Бесплатный контрольный осмотр кромок через 14 дней',
+        ],
+      },
+      full: {
+        days: '4–6 дней',
+        items: [
+          '100% окрашенных панелей с полным подворотом краёв',
+          'Защита фар, стоек и внутренних порогов',
+          'Двухфазная подготовка и деконтаминация кузова',
+          'Письменная гарантия и контрольный осмотр через 14 дней',
+        ],
+      },
+      vinyl: {
+        days: '3–5 дней',
+        items: [
+          'Полная смена цвета или перевод кузова в матовый Stealth',
+          'Аккуратная арматурка без следов демонтажа',
+          'Сохранность родного ЛКП на весь срок службы',
+          'Подбор образцов плёнки вживую в боксе',
+        ],
+      },
+      chrome: {
+        days: '4–6 часов',
+        items: [
+          'Молдинги вокруг стёкол, решётка радиатора и шильдики',
+          'Бронирование передних фар полиуретаном 190 мкм',
+          'Чёрный глянец или сатин на выбор',
+          'Выдача автомобиля в день обращения',
+        ],
+      },
+    };
+
+    const priceOut = document.getElementById('calcPriceOutput');
+    const metaOut = document.getElementById('calcMetaOutput');
+    const listOut = document.getElementById('calcIncludedList');
+
+    function round500(n) { return Math.round(n / 500) * 500; }
+    function renderCalc() {
+      const base = cfg.basePrices[calcState.pkg] || 48000;
+      const low = round500(base * calcState.mult * calcState.fmult);
+      const high = round500(low * 1.15);
+      const info = pkgDetails[calcState.pkg] || pkgDetails.risk;
+      if (priceOut) priceOut.textContent = low.toLocaleString('ru-RU') + ' – ' + high.toLocaleString('ru-RU') + ' ₽';
+      if (metaOut) metaOut.textContent = 'Срок: ' + info.days + ' · Гарантия ' + cfg.warrantyYears;
+      if (listOut) {
+        listOut.innerHTML = info.items.map((t) => '<li><span>—</span><span>' + t + '</span></li>').join('');
+      }
+    }
+
+    document.querySelectorAll('[data-calc-group]').forEach((group) => {
+      const key = group.getAttribute('data-calc-group');
+      group.querySelectorAll('.choice-btn').forEach((card) => {
+        card.addEventListener('click', () => {
+          group.querySelectorAll('.choice-btn').forEach((c) => c.classList.remove('is-selected'));
+          card.classList.add('is-selected');
+          calcState[key] = card.getAttribute('data-value');
+          if (key === 'carClass') calcState.mult = parseFloat(card.getAttribute('data-mult') || '1');
+          if (key === 'film') calcState.fmult = parseFloat(card.getAttribute('data-fmult') || '1');
+          renderCalc();
+        });
+      });
+    });
+    renderCalc();
+  </script>
+</body>
+</html>
